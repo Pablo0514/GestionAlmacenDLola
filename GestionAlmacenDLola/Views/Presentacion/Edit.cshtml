@@ -1,0 +1,82 @@
+﻿@model GestionAlmacenDLola.Models.Presentacion
+@{
+    ViewData["Title"] = "Editar Presentación";
+}
+
+<div class="card" style="max-width:700px;margin:auto">
+
+    <div class="card-header fw-semibold">
+        <i class="bi bi-pencil me-2"></i> Editar Presentación
+    </div>
+
+    <div class="card-body">
+
+        <form asp-action="Edit" method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="IdPresentacion" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="alert alert-danger py-2 small">
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-md-12">
+
+                    <label asp-for="NombrePresentacion"
+                           class="form-label">
+                    </label>
+
+                    <input asp-for="NombrePresentacion"
+                           class="form-control" />
+
+                    <span asp-validation-for="NombrePresentacion"
+                          class="text-danger small">
+                    </span>
+
+                </div>
+
+                <div class="col-12">
+
+                    <label asp-for="Descripcion"
+                           class="form-label">
+                    </label>
+
+                    <textarea asp-for="Descripcion"
+                              class="form-control"
+                              rows="3">
+                    </textarea>
+
+                    <span asp-validation-for="Descripcion"
+                          class="text-danger small">
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="mt-4 d-flex gap-2">
+
+                <button type="submit"
+                        class="btn btn-warning">
+
+                    <i class="bi bi-save me-1"></i> Actualizar
+
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+
+                    Cancelar
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

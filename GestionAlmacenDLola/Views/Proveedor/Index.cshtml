@@ -1,0 +1,57 @@
+﻿@model IEnumerable<GestionAlmacenDLola.Models.Proveedor>
+@{
+    ViewData["Title"] = "Proveedores";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="mb-0 fw-semibold">
+        <i class="bi bi-truck me-2"></i> Lista de Proveedores
+    </h5>
+    <a asp-action="Create" class="btn btn-accion-principal btn-primary btn-sm">
+        <i class="bi bi-plus-circle me-1"></i> Nuevo Proveedor
+    </a>
+</div>
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Razón Social</th>
+                    <th>Dirección</th>
+                    <th>Teléfono</th>
+                    <th class="text-center">Estado</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td>@p.IdProveedor</td>
+                        <td>@p.RazonSocial</td>
+                        <td>@p.Direccion</td>
+                        <td>@p.Telefono</td>
+                        <td class="text-center">
+                            <span class="badge @(p.Estado ? "bg-success" : "bg-secondary")">
+                                @(p.Estado ? "Activo" : "Inactivo")
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            <a asp-action="Edit" asp-route-id="@p.IdProveedor" class="btn btn-sm btn-outline-warning" title="Editar">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <button type="button" class="btn btn-sm btn-outline-@(p.Estado ? "secondary" : "success")"
+                                    title="@(p.Estado ? "Desactivar" : "Activar")"
+                                    onclick="confirmarAccion('@Url.Action("CambiarEstado", new { id = p.IdProveedor })',
+                                                  '¿Seguro que deseas @(p.Estado ? "desactivar" : "activar") al proveedor &quot;@p.RazonSocial&quot;?',
+                                                  'advertencia', '@(p.Estado ? "Desactivar proveedor" : "Activar proveedor")')">
+                                <i class="bi bi-@(p.Estado ? "slash-circle" : "check-circle")"></i>
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+<partial name="_ModalConfirmacion" />

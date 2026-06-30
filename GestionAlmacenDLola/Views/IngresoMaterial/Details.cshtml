@@ -1,0 +1,74 @@
+﻿@model GestionAlmacenDLola.Models.IngresoMaterial
+@{
+    ViewData["Title"] = "Detalle de Ingreso";
+}
+<div class="card">
+    <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3 d-none d-print-flex">
+        <img src="/img/logo-dlola.webp" style="height:50px" />
+        <div class="text-end">
+            <div class="fw-bold">Panadería y Pastelería D'Lola</div>
+            <div class="small text-muted">Comprobante Interno de Movimiento de Almacén</div>
+        </div>
+    </div>
+    <div class="card-header fw-semibold"><i class="bi bi-eye me-2"></i> Detalle del Ingreso #@Model.IdIngreso</div>
+    <div class="card-body">
+        <div class="row mb-3">
+            <div class="col-md-4"><strong>Fecha:</strong> @Model.FechaIngreso.ToString("dd/MM/yyyy HH:mm")</div>
+            <div class="col-md-4"><strong>Proveedor:</strong> @Model.Proveedor?.RazonSocial</div>
+            <div class="col-md-4"><strong>Registrado por:</strong> @Model.Usuario?.Nombre @Model.Usuario?.Apellido</div>
+            <div class="col-12 mt-2"><strong>Observación:</strong> @Model.Observacion</div>
+        </div>
+
+        <h6 class="fw-semibold">Materiales Ingresados</h6>
+        <table class="table table-bordered table-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>Material</th>
+                    <th class="text-center">Cantidad</th>
+                    <th class="text-end">Precio Compra</th>
+                    <th class="text-end">Subtotal</th>
+                    <th>Vencimiento</th>
+                    <th class="text-center">Calidad</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var d in Model.DetallesIngreso)
+                {
+                    <tr>
+                        <td>@d.Material?.Nombre</td>
+                        <td class="text-center">@d.Cantidad</td>
+                        <td class="text-end">S/. @d.PrecioCompra.ToString("N2")</td>
+                        <td class="text-end">S/. @d.Subtotal.ToString("N2")</td>
+                        <td>@(d.FechaVencimiento.HasValue? d.FechaVencimiento.Value.ToString("dd/MM/yyyy") : "—")</td>
+                        <td class="text-center">
+                            <span class="badge @(d.EstadoCalidad == "Bueno" ? "bg-success" : d.EstadoCalidad == "Vencido" ? "bg-danger" : "bg-dark")">
+                                @d.EstadoCalidad
+                            </span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr class="table-light fw-bold">
+                    <td colspan="5" class="text-end">TOTAL:</td>
+                    <td class="text-end">S/. @Model.DetallesIngreso.Sum(d => d.Subtotal).ToString("N2")</td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <div class="row mt-5 d-none d-print-flex">
+            <div class="col-6 text-center"><hr style="width:80%;margin:auto" /><small>Firma Responsable de Almacén</small></div>
+            <div class="col-6 text-center"><hr style="width:80%;margin:auto" /><small>Firma Receptor</small></div>
+        </div>
+
+        <div class="mt-3">
+            <a asp-action="Index" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-arrow-left me-1"></i> Volver
+            </a>
+
+            <button class="btn btn-primary btn-sm no-imprimir" onclick="window.print()">
+                <i class="bi bi-printer me-1"></i> Imprimir Comprobante
+            </button>
+        </div>
+    </div>
+</div>

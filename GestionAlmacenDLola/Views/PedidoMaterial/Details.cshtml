@@ -1,0 +1,36 @@
+﻿@model GestionAlmacenDLola.Models.PedidoMaterial
+@{
+    ViewData["Title"] = "Detalle de Pedido";
+}
+<div class="card">
+    <div class="card-header fw-semibold"><i class="bi bi-eye me-2"></i> Detalle del Pedido #@Model.IdPedido</div>
+    <div class="card-body">
+        <div class="row mb-3">
+            <div class="col-md-4"><strong>Fecha:</strong> @Model.FechaPedido.ToString("dd/MM/yyyy")</div>
+            <div class="col-md-4"><strong>Solicitado por:</strong> @Model.Usuario?.Nombre @Model.Usuario?.Apellido</div>
+            <div class="col-md-4">
+                <strong>Estado:</strong>
+                <span class="badge @(Model.EstadoPedido == "Pendiente" ? "bg-warning text-dark" : Model.EstadoPedido == "Aprobado" ? "bg-success" : "bg-danger")">
+                    @Model.EstadoPedido
+                </span>
+            </div>
+            <div class="col-12 mt-2"><strong>Observación:</strong> @Model.Observacion</div>
+        </div>
+        <h6 class="fw-semibold">Materiales Solicitados</h6>
+        <table class="table table-bordered table-sm">
+            <thead class="table-dark">
+                <tr><th>Material</th><th class="text-center">Cantidad Solicitada</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var d in Model.DetallesPedido)
+                {
+                    <tr>
+                        <td>@d.Material?.Nombre</td>
+                        <td class="text-center">@d.CantidadSolicitada</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <a asp-action="Index" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i> Volver</a>
+    </div>
+</div>

@@ -1,0 +1,55 @@
+﻿@model GestionAlmacenDLola.Models.Usuario
+@{
+    ViewData["Title"] = "Registrar Usuario";
+}
+<div class="card" style="max-width:650px;margin:auto">
+    <div class="card-header fw-semibold"><i class="bi bi-person-plus me-2"></i> Nuevo Usuario</div>
+    <div class="card-body">
+        <form asp-action="Create" method="post">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="Nombre" class="form-label"></label>
+                    <input asp-for="Nombre" class="form-control" />
+                    <span asp-validation-for="Nombre" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Apellido" class="form-label"></label>
+                    <input asp-for="Apellido" class="form-control" />
+                    <span asp-validation-for="Apellido" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Correo" class="form-label"></label>
+                    <input asp-for="Correo" class="form-control" />
+                    <span asp-validation-for="Correo" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Rol *</label>
+                    <select asp-for="Rol" class="form-select">
+                        <option value="">-- Seleccione --</option>
+                        @foreach (var rol in (List<string>)ViewBag.Roles)
+                        {
+                            <option value="@rol">@rol</option>
+                        }
+                    </select>
+                    <span asp-validation-for="Rol" class="text-danger small"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Clave" class="form-label"></label>
+                    <div class="input-group">
+                        <input asp-for="Clave" type="password" class="form-control" id="claveInput" />
+                        <button type="button" class="btn btn-outline-secondary" onclick="togglePassword('claveInput', this)">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                    <span asp-validation-for="Clave" class="text-danger small"></span>
+                </div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-accion-principal btn-primary"><i class="bi bi-save me-1"></i> Guardar</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>

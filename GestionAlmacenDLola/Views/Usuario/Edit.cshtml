@@ -1,0 +1,63 @@
+﻿@model GestionAlmacenDLola.Models.Usuario
+@{
+    ViewData["Title"] = "Editar Usuario";
+    bool esAdmin = Model.Rol == Roles.Administrador;
+}
+<div class="card" style="max-width:650px;margin:auto">
+    <div class="card-header fw-semibold"><i class="bi bi-pencil me-2"></i> Editar Usuario</div>
+    <div class="card-body">
+        <form asp-action="Edit" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="IdUsuario" />
+            <input type="hidden" asp-for="Estado" />
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="Nombre" class="form-label"></label>
+                    <input asp-for="Nombre" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Apellido" class="form-label"></label>
+                    <input asp-for="Apellido" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Correo" class="form-label"></label>
+                    <input asp-for="Correo" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Rol *</label>
+                    @if (esAdmin)
+                    {
+                        <select class="form-select" disabled><option selected>Administrador</option></select>
+                        <input type="hidden" asp-for="Rol" />
+                        <div class="form-text text-muted">El rol de Administrador no se puede modificar.</div>
+                    }
+                    else
+                    {
+                        <select asp-for="Rol" class="form-select">
+                            @foreach (var rol in (List<string>)ViewBag.Roles)
+                            {
+                                <option value="@rol" selected="@(rol == Model.Rol)">@rol</option>
+                            }
+                        </select>
+                    }
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Contraseña</label>
+                    <div class="input-group">
+                        <input type="password" name="Clave" class="form-control" id="claveEdit"
+                               placeholder="Dejar en blanco para no cambiar la contraseña" />
+                        <button type="button" class="btn btn-outline-secondary" onclick="togglePassword('claveEdit', this)">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                    <div class="form-text text-muted">Solo escribe aquí si deseas cambiarla.</div>
+                </div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-accion-principal btn-warning"><i class="bi bi-save me-1"></i> Actualizar</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>

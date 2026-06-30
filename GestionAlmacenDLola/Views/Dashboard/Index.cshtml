@@ -1,0 +1,130 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+<div class="row g-3 mb-4 mt-1">
+    <div class="col-md-3">
+        <div class="card text-white" style="background:#1e6bbf">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="fs-2 fw-bold">@ViewBag.TotalMateriales</div>
+                    <div class="small">Materiales Activos</div>
+                </div>
+                <i class="bi bi-box fs-1 opacity-50"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white" style="background:#198754">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="fs-2 fw-bold">@ViewBag.TotalIngresos</div>
+                    <div class="small">Total Ingresos</div>
+                </div>
+                <i class="bi bi-arrow-down-circle fs-1 opacity-50"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white" style="background:#fd7e14">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="fs-2 fw-bold">@ViewBag.TotalSalidas</div>
+                    <div class="small">Total Salidas</div>
+                </div>
+                <i class="bi bi-arrow-up-circle fs-1 opacity-50"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white" style="background:#dc3545">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="fs-2 fw-bold">@ViewBag.BajoStock</div>
+                    <div class="small">Materiales Bajo Stock</div>
+                </div>
+                <i class="bi bi-exclamation-triangle fs-1 opacity-50"></i>
+            </div>
+        </div>
+    </div>
+    @if (ViewBag.AlertasCalidad != null)
+    {
+        <div class="col-md-3">
+            <div class="card text-white" style="background:#6c4f3d">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="fs-2 fw-bold">@ViewBag.AlertasCalidad</div>
+                        <div class="small">Alertas de Calidad</div>
+                    </div>
+                    <i class="bi bi-clipboard-pulse fs-1 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="row g-3">
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header fw-semibold">
+                <i class="bi bi-clock-history me-2"></i> Últimos Ingresos
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-sm table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Fecha</th>
+                            <th>Proveedor</th>
+                            <th>Registrado por</th>
+                            <th class="text-center">Cantidad</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var ing in ViewBag.UltimosIngresos)
+                        {
+                            <tr>
+                                <td>@ing.IdIngreso</td>
+                                <td>@ing.FechaIngreso.ToString("dd/MM/yyyy HH:mm")</td>
+                                <td>@ing.Proveedor?.RazonSocial</td>
+                                <td>@ing.Usuario?.Nombre</td>
+                                <td class="text-center">@ing.CantidadTotal</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header fw-semibold text-danger">
+                <i class="bi bi-exclamation-triangle me-2"></i> Materiales con Bajo Stock
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-sm table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Material</th>
+                            <th class="text-center">Stock</th>
+                            <th class="text-center">Mínimo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var m in ViewBag.MaterialesBajoStock)
+                        {
+                            <tr class="stock-low">
+                                <td>@m.Nombre</td>
+                                <td class="text-center text-danger fw-bold">@m.StockActual</td>
+                                <td class="text-center">@m.StockMinimo</td>
+                            </tr>
+                        }
+                        @if (ViewBag.BajoStock == 0)
+                        {
+                            <tr><td colspan="3" class="text-center text-muted py-3">¡Todo el stock está en orden!</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,48 @@
+﻿@{
+    ViewData["Title"] = "Reportes";
+    var rol = Context.Session.GetString("UsuarioRol");
+    bool esAdmin = rol == Roles.Administrador;
+    bool esAlmacen = rol == Roles.JefeAlmacen;
+    bool esProduccion = rol == Roles.JefeProduccion;
+}
+<h5 class="fw-semibold mb-4"><i class="bi bi-file-earmark-bar-graph me-2"></i> Centro de Reportes</h5>
+<div class="row g-3">
+    <div class="col-md-3">
+        <div class="card text-center p-3">
+            <i class="bi bi-box-seam fs-1 text-primary mb-2"></i>
+            <h6>Inventario General</h6>
+            <p class="text-muted small">Estado actual de todos los materiales</p>
+            <a asp-action="Inventario" class="btn btn-primary btn-sm">Ver Reporte</a>
+        </div>
+    </div>
+    @if (esAdmin || esAlmacen || esProduccion)
+    {
+        <div class="col-md-3">
+            <div class="card text-center p-3">
+                <i class="bi bi-exclamation-triangle fs-1 text-danger mb-2"></i>
+                <h6>Materiales Bajo Stock</h6>
+                <p class="text-muted small">Materiales que requieren reabastecimiento</p>
+                <a asp-action="BajoStock" class="btn btn-danger btn-sm">Ver Reporte</a>
+            </div>
+        </div>
+    }
+    @if (esAdmin || esAlmacen)
+    {
+        <div class="col-md-3">
+            <div class="card text-center p-3">
+                <i class="bi bi-graph-up-arrow fs-1 text-success mb-2"></i>
+                <h6>Reporte de Ingresos</h6>
+                <p class="text-muted small">Movimientos de entrada por período</p>
+                <a asp-action="Ingresos" class="btn btn-success btn-sm">Ver Reporte</a>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center p-3">
+                <i class="bi bi-graph-down-arrow fs-1 text-warning mb-2"></i>
+                <h6>Reporte de Salidas</h6>
+                <p class="text-muted small">Movimientos de salida por período</p>
+                <a asp-action="Salidas" class="btn btn-warning btn-sm">Ver Reporte</a>
+            </div>
+        </div>
+    }
+</div>

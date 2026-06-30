@@ -1,0 +1,58 @@
+﻿@model GestionAlmacenDLola.Models.SalidaMaterial
+@{
+    ViewData["Title"] = "Detalle de Salida";
+}
+<div class="card">
+    <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3 d-none d-print-flex">
+        <img src="/img/logo-dlola.webp" style="height:50px" />
+        <div class="text-end">
+            <div class="fw-bold">Panadería y Pastelería D'Lola</div>
+            <div class="small text-muted">Comprobante Interno de Movimiento de Almacén</div>
+        </div>
+    </div>
+    <div class="card-header fw-semibold"><i class="bi bi-eye me-2"></i> Detalle de Salida #@Model.IdSalida</div>
+    <div class="card-body">
+        <div class="row mb-3">
+            <div class="col-md-4"><strong>Fecha:</strong> @Model.FechaSalida.ToString("dd/MM/yyyy HH:mm")</div>
+            <div class="col-md-4"><strong>Área Destino:</strong> @Model.AreaDestino</div>
+            <div class="col-md-4"><strong>Registrado por:</strong> @Model.Usuario?.Nombre @Model.Usuario?.Apellido</div>
+            <div class="col-12 mt-2"><strong>Observación:</strong> @Model.Observacion</div>
+        </div>
+
+        <h6 class="fw-semibold">Materiales Retirados</h6>
+        <table class="table table-bordered table-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>Material</th>
+                    <th class="text-center">Cantidad</th>
+                    <th>Observación</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var d in Model.DetallesSalida)
+                {
+                    <tr>
+                        <td>@d.Material?.Nombre</td>
+                        <td class="text-center">@d.Cantidad</td>
+                        <td>@d.Observacion</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="row mt-5 d-none d-print-flex">
+            <div class="col-6 text-center"><hr style="width:80%;margin:auto" /><small>Firma Responsable de Almacén</small></div>
+            <div class="col-6 text-center"><hr style="width:80%;margin:auto" /><small>Firma Receptor</small></div>
+        </div>
+
+        <div class="mt-3">
+            <a asp-action="Index" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-arrow-left me-1"></i> Volver
+            </a>
+
+            <button class="btn btn-primary btn-sm no-imprimir" onclick="window.print()">
+                <i class="bi bi-printer me-1"></i> Imprimir Comprobante
+            </button>
+        </div>
+    </div>
+</div>

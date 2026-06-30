@@ -1,0 +1,80 @@
+﻿@model GestionAlmacenDLola.Models.MarcaMaterial
+@{
+    ViewData["Title"] = "Editar Marca";
+}
+
+<div class="card" style="max-width:600px;margin:auto">
+
+    <div class="card-header fw-semibold">
+        <i class="bi bi-pencil me-2"></i> Editar Marca
+    </div>
+
+    <div class="card-body">
+
+        <form asp-action="Edit" method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="IdMarca" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="alert alert-danger py-2 small">
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-md-8">
+
+                    <label asp-for="NombreMarca"
+                           class="form-label">
+                    </label>
+
+                    <input asp-for="NombreMarca"
+                           class="form-control" />
+
+                    <span asp-validation-for="NombreMarca"
+                          class="text-danger small">
+                    </span>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <label asp-for="Estado"
+                           class="form-label">
+                    </label>
+
+                    <select asp-for="Estado"
+                            class="form-select">
+
+                        <option value="true">Activo</option>
+                        <option value="false">Inactivo</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="mt-4 d-flex gap-2">
+
+                <button type="submit"
+                        class="btn btn-warning">
+
+                    <i class="bi bi-save me-1"></i> Actualizar
+
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+
+                    Cancelar
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>

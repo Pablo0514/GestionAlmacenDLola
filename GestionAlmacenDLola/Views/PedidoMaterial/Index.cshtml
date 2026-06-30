@@ -1,0 +1,68 @@
+﻿@model IEnumerable<GestionAlmacenDLola.Models.PedidoMaterial>
+@{
+    ViewData["Title"] = "Pedidos de Materiales";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="mb-0 fw-semibold"><i class="bi bi-clipboard-check me-2"></i> Pedidos de Materiales</h5>
+    <a asp-action="Create" class="btn btn-primary btn-sm">
+        <i class="bi bi-plus-circle me-1"></i> Nuevo Pedido
+    </a>
+</div>
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Fecha</th>
+                    <th>Solicitado por</th>
+                    <th class="text-center">Estado</th>
+                    <th>Observación</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td>@p.IdPedido</td>
+                        <td>@p.FechaPedido.ToString("dd/MM/yyyy")</td>
+                        <td>@p.Usuario?.Nombre @p.Usuario?.Apellido</td>
+                        <td class="text-center">
+                            <span class="badge @(p.EstadoPedido == "Pendiente" ? "bg-warning text-dark" :
+                                                                                    p.EstadoPedido == "Aprobado" ? "bg-success" :
+                                                                                    p.EstadoPedido == "Rechazado" ? "bg-danger" : "bg-info")">
+                            @p.EstadoPedido
+                        </span>
+                    </td>
+                    <td>@p.Observacion</td>
+                    <td class="text-center d-flex gap-1 justify-content-center">
+                        <a asp-action="Details" asp-route-id="@p.IdPedido" class="btn btn-sm btn-outline-info">
+                            <i class="bi bi-eye"></i>
+                        </a>
+                        @if (p.EstadoPedido == "Pendiente")
+                            {
+                                <form asp-action="CambiarEstado" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@p.IdPedido" />
+                                    <input type="hidden" name="estado" value="Aprobado" />
+                                    <button class="btn btn-sm btn-outline-success" title="Aprobar">
+                                        <i class="bi bi-check-lg"></i>
+                                    </button>
+                                </form>
+                                <form asp-action="CambiarEstado" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@p.IdPedido" />
+                                    <input type="hidden" name="estado" value="Rechazado" />
+                                    <button class="btn btn-sm btn-outline-danger" title="Rechazar">
+                                        <i class="bi bi-x-lg"></i>
+                                    </button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

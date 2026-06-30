@@ -1,0 +1,88 @@
+﻿@model IEnumerable<GestionAlmacenDLola.Models.Usuario>
+@{
+    ViewData["Title"] = "Usuarios";
+    var idsConMovimientos = ViewBag.IdsConMovimientos as HashSet<int>;
+    var usuarioActualId = ViewBag.UsuarioActualId as int?;
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="mb-0 fw-semibold"><i class="bi bi-people me-2"></i> Usuarios del Sistema</h5>
+    <a asp-action="Create" class="btn btn-accion-principal btn-primary btn-sm">
+        <i class="bi bi-plus-circle me-1"></i> Nuevo Usuario
+    </a>
+</div>
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr><th>#</th><th>Nombre</th><th>Correo</th><th>Rol</th><th class="text-center">Estado</th><th class="text-center">Acciones</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var u in Model)
+                {
+                    bool esAdmin = u.Rol == Roles.Administrador;
+                    bool esUsuarioActual = u.IdUsuario == usuarioActualId;
+                    bool tieneMovimientos = idsConMovimientos != null && idsConMovimientos.Contains(u.IdUsuario);
+                    bool puedeEliminar = !esAdmin && !tieneMovimientos;
+                    bool puedeCambiarEstado = !esAdmin && !esUsuarioActual;
+
+                    <tr>
+                        <td>@u.IdUsuario</td>
+                        <td>
+                            @u.Nombre @u.Apellido
+                            @if (esAdmin)
+                            {
+                                <span class="badge bg-secondary ms-1">Administrador del sistema</span>
+                            }
+                        </td>
+                        <td>@u.Correo</td>
+                        <td>@u.Rol</td>
+                        <td class="text-center">
+                            <span class="badge @(u.Estado ? "bg-success" : "bg-secondary")">@(u.Estado ? "Activo" : "Inactivo")</span>
+                        </td>
+                        <td class="text-center">
+                            <a asp-action="Edit" asp-route-id="@u.IdUsuario" class="btn btn-sm btn-outline-warning" title="Editar">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+
+                            @if (puedeCambiarEstado)
+                            {
+                                <button type="button" class="btn btn-sm btn-outline-@(u.Estado ? "secondary" : "success")"
+                                        title="@(u.Estado ? "Desactivar" : "Activar")"
+                                        onclick="confirmarAccion('@Url.Action("CambiarEstado", new { id = u.IdUsuario })',
+                                                          '¿Seguro que deseas @(u.Estado ? "desactivar" : "activar") a @u.Nombre @u.Apellido?',
+                                                          'advertencia', '@(u.Estado ? "Desactivar usuario" : "Activar usuario")')">
+                                    <i class="bi bi-@(u.Estado ? "slash-circle" : "check-circle")"></i>
+                                </button>
+                            }
+                            else
+                            {
+                                <button type="button" class="btn btn-sm btn-outline-secondary disabled" disabled
+                                        title="@(esAdmin ? "El Administrador no puede ser desactivado" : "No puedes desactivar tu propia cuenta")">
+                                    <i class="bi bi-slash-circle"></i>
+                                </button>
+                            }
+
+                            @if (puedeEliminar)
+                            {
+                                <button type="button" class="btn btn-sm btn-outline-danger" title="Eliminar permanentemente"
+                                        onclick="confirmarAccion('@Url.Action("Eliminar", new { id = u.IdUsuario })',
+                                                          'Esta acción eliminará a @u.Nombre @u.Apellido de forma PERMANENTE y no se puede deshacer. ¿Deseas continuar?',
+                                                          'peligro', 'Eliminar usuario')">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            }
+                            else
+                            {
+                                <button type="button" class="btn btn-sm btn-outline-secondary disabled" disabled
+                                        title="@(esAdmin ? "El Administrador no puede ser eliminado" : "No se puede eliminar: tiene movimientos registrados")">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+<partial name="_ModalConfirmacion" />

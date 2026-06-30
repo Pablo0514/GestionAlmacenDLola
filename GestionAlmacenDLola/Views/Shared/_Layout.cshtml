@@ -1,0 +1,125 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — Almacén D'Lola</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="~/css/site.css" rel="stylesheet" />
+</head>
+<body>
+    @{
+        var rol = Context.Session.GetString("UsuarioRol");
+        bool esAdmin = rol == Roles.Administrador;
+        bool esAlmacen = rol == Roles.JefeAlmacen;
+        bool esProduccion = rol == Roles.JefeProduccion;
+        bool esCalidad = rol == Roles.InspectorCalidad;
+        bool autenticado = Context.Session.GetString("UsuarioNombre") != null;
+    }
+
+    @if (autenticado)
+    {
+        <div class="sidebar">
+            <div class="brand"><i class="bi bi-box-seam me-2"></i> Almacén D'Lola</div>
+            <nav class="nav flex-column pt-2">
+                <span class="nav-section">General</span>
+                <a class="nav-link" asp-controller="Dashboard" asp-action="Index">
+                    <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                </a>
+
+                <span class="nav-section">Inventario</span>
+                <a class="nav-link" asp-controller="Material" asp-action="Index">
+                    <i class="bi bi-box me-2"></i> Materiales
+                </a>
+                @if (esAdmin)
+                {
+                    <a class="nav-link" asp-controller="MarcaMaterial" asp-action="Index"><i class="bi bi-tag me-2"></i> Marcas</a>
+                    <a class="nav-link" asp-controller="TipoMaterial" asp-action="Index"><i class="bi bi-layers me-2"></i> Tipos de Material</a>
+                    <a class="nav-link" asp-controller="Presentacion" asp-action="Index"><i class="bi bi-rulers me-2"></i> Presentaciones</a>
+                }
+
+                @if (esAdmin || esAlmacen)
+                {
+                    <span class="nav-section">Movimientos</span>
+                    <a class="nav-link" asp-controller="IngresoMaterial" asp-action="Index"><i class="bi bi-arrow-down-circle me-2"></i> Ingreso de Materiales</a>
+                    <a class="nav-link" asp-controller="SalidaMaterial" asp-action="Index"><i class="bi bi-arrow-up-circle me-2"></i> Salida de Materiales</a>
+                }
+
+                @if (esAdmin || esAlmacen || esProduccion)
+                {
+                    <span class="nav-section">Pedidos</span>
+                    <a class="nav-link" asp-controller="PedidoMaterial" asp-action="Index"><i class="bi bi-clipboard-check me-2"></i> Pedidos</a>
+                }
+
+                @if (esAdmin || esAlmacen || esCalidad)
+                {
+                    <span class="nav-section">Control de Calidad</span>
+                    <a class="nav-link" asp-controller="Calidad" asp-action="Index">
+                        <i class="bi bi-clipboard-pulse me-2"></i> Verificación de Calidad
+                    </a>
+                }
+
+                @if (esAdmin)
+                {
+                    <span class="nav-section">Proveedores</span>
+                    <a class="nav-link" asp-controller="Proveedor" asp-action="Index"><i class="bi bi-truck me-2"></i> Proveedores</a>
+                }
+
+                <span class="nav-section">Reportes</span>
+                <a class="nav-link" asp-controller="Reporte" asp-action="Inventario"><i class="bi bi-file-earmark-bar-graph me-2"></i> Inventario General</a>
+                @if (esAdmin || esAlmacen || esProduccion)
+                {
+                    <a class="nav-link" asp-controller="Reporte" asp-action="BajoStock"><i class="bi bi-exclamation-triangle me-2"></i> Bajo Stock</a>
+                }
+                @if (esAdmin || esAlmacen)
+                {
+                    <a class="nav-link" asp-controller="Reporte" asp-action="Ingresos"><i class="bi bi-graph-up-arrow me-2"></i> Reporte Ingresos</a>
+                    <a class="nav-link" asp-controller="Reporte" asp-action="Salidas"><i class="bi bi-graph-down-arrow me-2"></i> Reporte Salidas</a>
+                }
+
+                @if (esAdmin)
+                {
+                    <span class="nav-section">Configuración</span>
+                    <a class="nav-link" asp-controller="Usuario" asp-action="Index"><i class="bi bi-people me-2"></i> Usuarios</a>
+                }
+            </nav>
+        </div>
+
+        <div class="topbar">
+            <span class="fw-semibold text-muted">@ViewData["Title"]</span>
+            <div class="d-flex align-items-center gap-3">
+                <span class="text-muted small">
+                    <i class="bi bi-person-circle me-1"></i>
+                    @Context.Session.GetString("UsuarioNombre") — <em>@rol</em>
+                </span>
+                <a asp-controller="Auth" asp-action="Logout" class="btn btn-sm btn-outline-danger">
+                    <i class="bi bi-box-arrow-right me-1"></i> Salir
+                </a>
+            </div>
+        </div>
+    }
+
+    <div class="@(autenticado ? "main-content" : "")">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show mt-2">
+                <i class="bi bi-check-circle me-2"></i> @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show mt-2">
+                <i class="bi bi-x-circle me-2"></i> @TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        @RenderBody()
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

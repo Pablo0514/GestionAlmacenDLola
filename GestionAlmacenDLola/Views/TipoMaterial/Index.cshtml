@@ -1,0 +1,55 @@
+﻿@model IEnumerable<GestionAlmacenDLola.Models.TipoMaterial>
+@{
+    ViewData["Title"] = "Tipos de Material";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="mb-0 fw-semibold">
+        <i class="bi bi-diagram-3 me-2"></i> Lista de Tipos de Material
+    </h5>
+    <a asp-action="Create" class="btn btn-accion-principal btn-primary btn-sm">
+        <i class="bi bi-plus-circle me-1"></i> Nuevo Tipo
+    </a>
+</div>
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Nombre del Tipo</th>
+                    <th>Descripción</th>
+                    <th class="text-center">Estado</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var t in Model)
+                {
+                    <tr>
+                        <td>@t.IdTipoMaterial</td>
+                        <td>@t.NombreTipo</td>
+                        <td>@t.Descripcion</td>
+                        <td class="text-center">
+                            <span class="badge @(t.Estado ? "bg-success" : "bg-secondary")">
+                                @(t.Estado ? "Activo" : "Inactivo")
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            <a asp-action="Edit" asp-route-id="@t.IdTipoMaterial" class="btn btn-sm btn-outline-warning" title="Editar">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <button type="button" class="btn btn-sm btn-outline-@(t.Estado ? "secondary" : "success")"
+                                    title="@(t.Estado ? "Desactivar" : "Activar")"
+                                    onclick="confirmarAccion('@Url.Action("CambiarEstado", new { id = t.IdTipoMaterial })',
+                                                  '¿Seguro que deseas @(t.Estado ? "desactivar" : "activar") el tipo &quot;@t.NombreTipo&quot;?',
+                                                  'advertencia', '@(t.Estado ? "Desactivar tipo" : "Activar tipo")')">
+                                <i class="bi bi-@(t.Estado ? "slash-circle" : "check-circle")"></i>
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+<partial name="_ModalConfirmacion" />

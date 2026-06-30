@@ -1,0 +1,45 @@
+﻿@model IEnumerable<GestionAlmacenDLola.Models.IngresoMaterial>
+@{
+    ViewData["Title"] = "Ingreso de Materiales";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="mb-0 fw-semibold"><i class="bi bi-arrow-down-circle me-2"></i> Ingresos de Materiales</h5>
+    <a asp-action="Create" class="btn btn-primary btn-sm">
+        <i class="bi bi-plus-circle me-1"></i> Registrar Ingreso
+    </a>
+</div>
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Fecha</th>
+                    <th>Proveedor</th>
+                    <th>Registrado por</th>
+                    <th class="text-center">Cant. Total</th>
+                    <th>Observación</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ing in Model)
+                {
+                    <tr>
+                        <td>@ing.IdIngreso</td>
+                        <td>@ing.FechaIngreso.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@ing.Proveedor?.RazonSocial</td>
+                        <td>@ing.Usuario?.Nombre</td>
+                        <td class="text-center">@ing.CantidadTotal</td>
+                        <td>@ing.Observacion</td>
+                        <td class="text-center">
+                            <a asp-action="Details" asp-route-id="@ing.IdIngreso" class="btn btn-sm btn-outline-info">
+                                <i class="bi bi-eye"></i> Ver
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
